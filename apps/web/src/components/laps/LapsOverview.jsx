@@ -52,8 +52,11 @@ export function LapsOverview({ rows }) {
     }) + SCROLLBAR_CLEARANCE;
 
   return (
-    <div ref={frameRef} className="flex-1 min-h-0 w-full">
-      <ScrollArea type="auto" className="h-full">
+    <div
+      ref={frameRef}
+      className="flex-1 min-h-0 w-full flex flex-col justify-center"
+    >
+      <ScrollArea type="auto" className="max-h-full">
         <div
           ref={listRef}
           className="mx-auto flex items-start gap-2 pr-3"
