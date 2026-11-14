@@ -12,8 +12,6 @@ import { useHideTags } from "@/hooks/useHideTags.js";
 import { useHidePrice } from "@/hooks/useHidePrice.js";
 import { useShowLapNumbers } from "@/hooks/useShowLapNumbers.js";
 import { Input } from "@/components/ui/input.jsx";
-import { Label } from "@/components/ui/label.jsx";
-import { Switch } from "@/components/ui/switch.jsx";
 import {
   Card,
   CardHeader,
@@ -24,6 +22,7 @@ import { Button } from "@/components/ui/button.jsx";
 import { PageContainer } from "@/components/PageContainer.jsx";
 import { SyncCard } from "@/components/sync/SyncCard.jsx";
 import { BackupCard } from "@/components/BackupCard.jsx";
+import { SettingRow, SettingSwitch } from "@/components/SettingRow.jsx";
 import { LapNameTemplateField } from "@/components/laps/LapNameTemplateField.jsx";
 
 export default function SettingsPage() {
@@ -59,28 +58,19 @@ export default function SettingsPage() {
             <CardTitle>Preferências</CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-8">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex flex-col gap-1">
-                <Label htmlFor="hide-price">Esconder valor</Label>
-                <p className="text-xs text-muted-foreground">
-                  Mostra só o tempo, sem o valor calculado. O valor por hora
-                  continua salvo.
-                </p>
-              </div>
-              <Switch
-                id="hide-price"
-                checked={hidePrice}
-                onCheckedChange={(checked) => setSetting("hidePrice", checked)}
-              />
-            </div>
+            <SettingSwitch
+              id="hide-price"
+              label="Esconder valor"
+              description="Mostra só o tempo, sem o valor calculado. O valor por hora continua salvo."
+              checked={hidePrice}
+              onCheckedChange={(checked) => setSetting("hidePrice", checked)}
+            />
 
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex flex-col gap-1">
-                <Label htmlFor="hourly-price">Valor por hora</Label>
-                <p className="text-xs text-muted-foreground">
-                  Usado para calcular o valor de cada projeto com base no tempo.
-                </p>
-              </div>
+            <SettingRow
+              id="hourly-price"
+              label="Valor por hora"
+              description="Usado para calcular o valor de cada projeto com base no tempo."
+            >
               <Input
                 id="hourly-price"
                 type="number"
@@ -92,60 +82,39 @@ export default function SettingsPage() {
                 disabled={hidePrice}
                 className="w-[calc(5ch+1.5rem)] shrink-0 text-right [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
-            </div>
+            </SettingRow>
 
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex flex-col gap-1">
-                <Label htmlFor="ignore-milliseconds">
-                  Ignorar milissegundos
-                </Label>
-                <p className="text-xs text-muted-foreground">
-                  {hidePrice
-                    ? "Remove os milissegundos da exibição."
-                    : "Remove os milissegundos da exibição e do cálculo de valor."}
-                </p>
-              </div>
-              <Switch
-                id="ignore-milliseconds"
-                checked={ignoreMilliseconds}
-                onCheckedChange={(checked) =>
-                  setSetting("ignoreMilliseconds", checked)
-                }
-              />
-            </div>
+            <SettingSwitch
+              id="ignore-milliseconds"
+              label="Ignorar milissegundos"
+              description={
+                hidePrice
+                  ? "Remove os milissegundos da exibição."
+                  : "Remove os milissegundos da exibição e do cálculo de valor."
+              }
+              checked={ignoreMilliseconds}
+              onCheckedChange={(checked) =>
+                setSetting("ignoreMilliseconds", checked)
+              }
+            />
 
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex flex-col gap-1">
-                <Label htmlFor="hide-tags">Esconder tags</Label>
-                <p className="text-xs text-muted-foreground">
-                  Oculta a funcionalidade de tags na tela inicial e nos
-                  projetos. As tags de cada projeto continuam salvas e voltam a
-                  aparecer se você desativar esta opção.
-                </p>
-              </div>
-              <Switch
-                id="hide-tags"
-                checked={hideTags}
-                onCheckedChange={(checked) => setSetting("hideTags", checked)}
-              />
-            </div>
+            <SettingSwitch
+              id="hide-tags"
+              label="Esconder tags"
+              description="Oculta a funcionalidade de tags na tela inicial e nos projetos. As tags de cada projeto continuam salvas e voltam a aparecer se você desativar esta opção."
+              checked={hideTags}
+              onCheckedChange={(checked) => setSetting("hideTags", checked)}
+            />
 
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex flex-col gap-1">
-                <Label htmlFor="show-lap-numbers">Numerar voltas</Label>
-                <p className="text-xs text-muted-foreground">
-                  Mostra a posição de cada volta ao lado dela, na tela do
-                  projeto e na lista de todas as voltas.
-                </p>
-              </div>
-              <Switch
-                id="show-lap-numbers"
-                checked={showLapNumbers}
-                onCheckedChange={(checked) =>
-                  setSetting("showLapNumbers", checked)
-                }
-              />
-            </div>
+            <SettingSwitch
+              id="show-lap-numbers"
+              label="Numerar voltas"
+              description="Mostra a posição de cada volta ao lado dela, na tela do projeto e na lista de todas as voltas."
+              checked={showLapNumbers}
+              onCheckedChange={(checked) =>
+                setSetting("showLapNumbers", checked)
+              }
+            />
 
             <LapNameTemplateField
               template={lapNameTemplate}
