@@ -31,6 +31,7 @@ describe("getResolved", () => {
       ignoreMilliseconds: false,
       hideTags: false,
       hidePrice: false,
+      showLapNumbers: false,
       lapNameTemplate: "{n}º ",
     });
   });
@@ -43,6 +44,7 @@ describe("getResolved", () => {
       ignoreMilliseconds: true,
       hideTags: false,
       hidePrice: false,
+      showLapNumbers: false,
       lapNameTemplate: "{n}º ",
     });
   });

@@ -1,8 +1,11 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MAX_LAP_NAME_LENGTH } from "@cronoz/shared";
 import { Laps } from "@/components/laps/Laps.jsx";
+import { SettingsProvider } from "@/providers/SettingsProvider.jsx";
+import db from "@/services/db.js";
+import settingsRepository from "@/services/settingsRepository.js";
 
 async function startRename(lapIndex = 0) {
   const menuTriggers = screen.getAllByTitle("Mais opções");
@@ -388,5 +391,47 @@ describe("Laps", () => {
     expect(
       await screen.findByRole("menuitem", { name: "Renomear" }),
     ).toBeInTheDocument();
+  });
+});
+
+describe("Laps numbering", () => {
+  beforeEach(async () => {
+    await db.settings.clear();
+  });
+
+  function renderWithSettings(props) {
+    return render(
+      <SettingsProvider>
+        <Laps
+          laps={mockLaps}
+          onRenameLap={vi.fn()}
+          onDeleteLap={vi.fn()}
+          {...props}
+        />
+      </SettingsProvider>,
+    );
+  }
+
+  it("shows no numbers by default", async () => {
+    const { container } = renderWithSettings();
+
+    await screen.findByText("Lap #1");
+    expect(container.querySelector("[data-lap-number]")).toBeNull();
+  });
+
+  it("numbers laps oldest first and gives the lap being added the next one", async () => {
+    await settingsRepository.set("showLapNumbers", true);
+    const { container } = renderWithSettings({ isAddingLap: true });
+
+    await waitFor(() =>
+      expect(container.querySelector("[data-lap-number]")).not.toBeNull(),
+    );
+    const numbers = [...container.querySelectorAll("[data-lap-number]")];
+    expect(numbers.map((number) => number.textContent)).toEqual([
+      "Volta 3",
+      "Volta 2",
+      "Volta 1",
+    ]);
+    expect(numbers[2].parentElement).toHaveTextContent("Lap #2");
   });
 });

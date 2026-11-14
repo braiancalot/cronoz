@@ -18,17 +18,17 @@ function chronologicalEntries({ laps, currentLapTime, ignoreMs }) {
 export function summarizeLaps({ laps, currentLapTime, ignoreMs }) {
   let accumulated = 0;
   return chronologicalEntries({ laps, currentLapTime, ignoreMs }).map(
-    (entry) => {
+    (entry, index) => {
       accumulated += entry.lapTime;
-      return { ...entry, cumulativeTime: accumulated };
+      return { ...entry, number: index + 1, cumulativeTime: accumulated };
     },
   );
 }
 
 export function formatLapsSummaryText({ projectName, rows, totalTime, price }) {
   const lines = rows.map(
-    (row, index) =>
-      `${index + 1}. ${row.name} (${formatTimeCompact(row.lapTime)}) ${formatTimeCompact(row.cumulativeTime)}`,
+    (row) =>
+      `${row.number}. ${row.name} (${formatTimeCompact(row.lapTime)}) ${formatTimeCompact(row.cumulativeTime)}`,
   );
   const total = formatTimeCompact(totalTime);
   const totalLine = price ? `Total ${total} (${price})` : `Total ${total}`;

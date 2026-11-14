@@ -7,6 +7,7 @@ export const DEFAULTS = {
   ignoreMilliseconds: false,
   hideTags: false,
   hidePrice: false,
+  showLapNumbers: false,
   lapNameTemplate: DEFAULT_LAP_NAME_TEMPLATE,
 };
 

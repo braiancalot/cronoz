@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog.jsx";
 import { ScrollArea } from "@/components/ui/scroll-area.jsx";
 import { useIgnoreMilliseconds } from "@/hooks/useIgnoreMilliseconds.js";
+import { useShowLapNumbers } from "@/hooks/useShowLapNumbers.js";
 import { summarizeLaps } from "@/lib/lapsSummary.js";
 import { timeColumnWidth } from "@/lib/stopwatch.js";
 import { showUndoToast } from "@/lib/undoToast.js";
@@ -9,6 +10,17 @@ import { cn } from "@/lib/utils.js";
 import { LapCard } from "./LapCard.jsx";
 import { LapItem } from "./LapItem.jsx";
 import { LapNameForm } from "./LapNameForm.jsx";
+import { LapNumber, lapNumberWidth } from "./LapNumber.jsx";
+
+function NumberedLapRow({ number, width, children }) {
+  if (!number) return children;
+  return (
+    <div className="flex items-center gap-2">
+      <LapNumber number={number} width={width} />
+      <div className="flex-1 min-w-0">{children}</div>
+    </div>
+  );
+}
 
 export function Laps({
   laps,
@@ -22,6 +34,7 @@ export function Laps({
   className,
 }) {
   const ignoreMs = useIgnoreMilliseconds();
+  const showLapNumbers = useShowLapNumbers();
   const [pendingDelete, setPendingDelete] = useState(null);
 
   const lapSummaries = summarizeLaps({
@@ -33,6 +46,8 @@ export function Laps({
   const lapTimeWidth = timeColumnWidth(
     Math.max(0, ...lapSummaries.map((lap) => lap.lapTime)),
   );
+  const nextLapNumber = lapSummaries.length + 1;
+  const numberWidth = lapNumberWidth(nextLapNumber);
 
   async function handleConfirmDelete() {
     if (!pendingDelete) return;
@@ -53,25 +68,35 @@ export function Laps({
               row's floating menu button. */}
           <div className="flex flex-col gap-1.5 py-2 pr-3 w-full">
             {isAddingLap && (
-              <LapCard>
-                <LapNameForm
-                  value={addLapName}
-                  onChange={onAddLapNameChange}
-                  onSubmit={onConfirmAddLap}
-                  onCancel={onCancelAddLap}
-                />
-              </LapCard>
+              <NumberedLapRow
+                number={showLapNumbers && nextLapNumber}
+                width={numberWidth}
+              >
+                <LapCard>
+                  <LapNameForm
+                    value={addLapName}
+                    onChange={onAddLapNameChange}
+                    onSubmit={onConfirmAddLap}
+                    onCancel={onCancelAddLap}
+                  />
+                </LapCard>
+              </NumberedLapRow>
             )}
             {lapSummaries.map((lap) => (
-              <LapItem
+              <NumberedLapRow
                 key={lap.id}
-                lap={lap}
-                lapTime={lap.lapTime}
-                cumulativeTime={lap.cumulativeTime}
-                lapTimeWidth={lapTimeWidth}
-                onRename={onRenameLap}
-                onRequestDelete={setPendingDelete}
-              />
+                number={showLapNumbers && lap.number}
+                width={numberWidth}
+              >
+                <LapItem
+                  lap={lap}
+                  lapTime={lap.lapTime}
+                  cumulativeTime={lap.cumulativeTime}
+                  lapTimeWidth={lapTimeWidth}
+                  onRename={onRenameLap}
+                  onRequestDelete={setPendingDelete}
+                />
+              </NumberedLapRow>
             ))}
           </div>
         </ScrollArea>

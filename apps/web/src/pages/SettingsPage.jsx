@@ -10,6 +10,7 @@ import { useHourlyPriceDraft } from "@/hooks/useHourlyPriceDraft.js";
 import { useIgnoreMilliseconds } from "@/hooks/useIgnoreMilliseconds.js";
 import { useHideTags } from "@/hooks/useHideTags.js";
 import { useHidePrice } from "@/hooks/useHidePrice.js";
+import { useShowLapNumbers } from "@/hooks/useShowLapNumbers.js";
 import { Input } from "@/components/ui/input.jsx";
 import { Label } from "@/components/ui/label.jsx";
 import { Switch } from "@/components/ui/switch.jsx";
@@ -30,6 +31,7 @@ export default function SettingsPage() {
   const ignoreMilliseconds = useIgnoreMilliseconds();
   const hideTags = useHideTags();
   const hidePrice = useHidePrice();
+  const showLapNumbers = useShowLapNumbers();
   const { lapNameTemplate } = useSettings();
 
   const setSetting = useSetSetting();
@@ -125,6 +127,23 @@ export default function SettingsPage() {
                 id="hide-tags"
                 checked={hideTags}
                 onCheckedChange={(checked) => setSetting("hideTags", checked)}
+              />
+            </div>
+
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex flex-col gap-1">
+                <Label htmlFor="show-lap-numbers">Numerar voltas</Label>
+                <p className="text-xs text-muted-foreground">
+                  Mostra a posição de cada volta ao lado dela, na tela do
+                  projeto e na lista de todas as voltas.
+                </p>
+              </div>
+              <Switch
+                id="show-lap-numbers"
+                checked={showLapNumbers}
+                onCheckedChange={(checked) =>
+                  setSetting("showLapNumbers", checked)
+                }
               />
             </div>
 

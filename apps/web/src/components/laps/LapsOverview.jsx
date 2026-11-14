@@ -1,8 +1,10 @@
 import { ScrollArea } from "@/components/ui/scroll-area.jsx";
 import { useOverviewColumns } from "@/hooks/useOverviewColumns.js";
+import { useShowLapNumbers } from "@/hooks/useShowLapNumbers.js";
 import { overviewMaxWidth, splitIntoColumns } from "@/lib/overviewColumns.js";
 import { timeColumnWidth } from "@/lib/stopwatch.js";
 import { LapName } from "./LapName.jsx";
+import { LapNumber, lapNumberWidth } from "./LapNumber.jsx";
 import { LapTime } from "./LapTime.jsx";
 
 // MUST match the classes below: py-1.5 on each panel, gap-2 and pr-3 on the list.
@@ -12,9 +14,10 @@ const SCROLLBAR_CLEARANCE = 12;
 const MIN_COLUMN_WIDTH = 256;
 const MAX_COLUMN_WIDTH = 600;
 
-function LapOverviewRow({ row, cumulativeWidth }) {
+function LapOverviewRow({ row, cumulativeWidth, numberWidth }) {
   return (
     <div data-overview-row className="flex items-center gap-3 px-3 py-1">
+      {numberWidth && <LapNumber number={row.number} width={numberWidth} />}
       <LapName>{row.name}</LapName>
       <div className="flex items-center gap-1.5 shrink-0">
         <div className="flex text-muted-foreground tabular-nums">
@@ -33,6 +36,7 @@ function LapOverviewRow({ row, cumulativeWidth }) {
 
 export function LapsOverview({ rows }) {
   const cumulativeWidth = timeColumnWidth(rows.at(-1)?.cumulativeTime ?? 0);
+  const numberWidth = useShowLapNumbers() && lapNumberWidth(rows.length);
   const { frameRef, listRef, columnCount } = useOverviewColumns({
     rowCount: rows.length,
     verticalPadding: PANEL_PADDING,
@@ -65,6 +69,7 @@ export function LapsOverview({ rows }) {
                   key={row.id}
                   row={row}
                   cumulativeWidth={cumulativeWidth}
+                  numberWidth={numberWidth}
                 />
               ))}
             </div>

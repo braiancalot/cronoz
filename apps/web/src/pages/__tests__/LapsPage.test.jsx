@@ -8,12 +8,16 @@ import { copyWithToast } from "@/lib/clipboard.js";
 import { useHidePrice } from "@/hooks/useHidePrice.js";
 import { DEFAULT_STOPWATCH } from "@/services/projectRepository.js";
 import LapsPage from "@/pages/LapsPage.jsx";
+import { useShowLapNumbers } from "@/hooks/useShowLapNumbers.js";
 
 vi.mock("dexie-react-hooks", () => ({ useLiveQuery: vi.fn() }));
 vi.mock("@/lib/clipboard.js", () => ({ copyWithToast: vi.fn() }));
 vi.mock("@/hooks/useHidePrice.js", () => ({ useHidePrice: vi.fn() }));
 vi.mock("@/hooks/useIgnoreMilliseconds.js", () => ({
   useIgnoreMilliseconds: () => false,
+}));
+vi.mock("@/hooks/useShowLapNumbers.js", () => ({
+  useShowLapNumbers: vi.fn(),
 }));
 vi.mock("@/providers/SettingsProvider.jsx", () => ({
   useHourlyPrice: () => 60,
@@ -47,6 +51,7 @@ async function copySummary() {
 describe("LapsPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    useShowLapNumbers.mockReturnValue(false);
     useLiveQuery.mockReturnValue(
       projectWithLaps([{ id: "lap-1", name: "Base", lapTime: HOUR }]),
     );
@@ -78,5 +83,27 @@ describe("LapsPage", () => {
     expect(
       screen.getByRole("button", { name: /copiar resumo/i }),
     ).toBeDisabled();
+  });
+
+  it("numbers each row, the running lap included, when the setting is on", () => {
+    useShowLapNumbers.mockReturnValue(true);
+    const project = projectWithLaps([
+      { id: "lap-1", name: "Base", lapTime: HOUR },
+    ]);
+    project.stopwatch.currentLapTime = HOUR;
+    useLiveQuery.mockReturnValue(project);
+    const { container } = renderLapsPage();
+
+    const numbers = container.querySelectorAll("[data-lap-number]");
+    expect([...numbers].map((number) => number.textContent)).toEqual([
+      "Volta 1",
+      "Volta 2",
+    ]);
+  });
+
+  it("shows no numbers while the setting is off", () => {
+    const { container } = renderLapsPage();
+
+    expect(container.querySelector("[data-lap-number]")).toBeNull();
   });
 });

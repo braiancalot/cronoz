@@ -19,12 +19,14 @@ describe("summarizeLaps", () => {
       {
         id: "a",
         name: "Briefing",
+        number: 1,
         lapTime: 45 * MINUTE,
         cumulativeTime: 45 * MINUTE,
       },
       {
         id: "b",
         name: "Layout",
+        number: 2,
         lapTime: 30 * MINUTE,
         cumulativeTime: 75 * MINUTE,
       },
@@ -54,6 +56,22 @@ describe("summarizeLaps", () => {
     const rows = summarizeLaps({ laps, currentLapTime: 0, ignoreMs: false });
 
     expect(rows.map((row) => row.id)).toEqual(["a", "b"]);
+  });
+
+  it("numbers laps in order without counting deleted ones", () => {
+    const laps = [
+      LAPS_NEWEST_FIRST[0],
+      { id: "c", name: "Apagada", lapTime: MINUTE, deletedAt: 1 },
+      LAPS_NEWEST_FIRST[1],
+    ];
+
+    const rows = summarizeLaps({
+      laps,
+      currentLapTime: MINUTE,
+      ignoreMs: false,
+    });
+
+    expect(rows.map((row) => row.number)).toEqual([1, 2, 3]);
   });
 
   it("truncates each stored lap to the second when ignoring milliseconds", () => {
