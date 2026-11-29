@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import SettingsPage from "@/pages/SettingsPage.jsx";
 import settingsRepository from "@/services/settingsRepository.js";
 import { useHidePrice } from "@/hooks/useHidePrice.js";
+import { useShowLapNumbers } from "@/hooks/useShowLapNumbers.js";
 
 vi.mock("@/services/settingsRepository.js", async (importOriginal) => ({
   ...(await importOriginal()),
@@ -11,6 +12,9 @@ vi.mock("@/services/settingsRepository.js", async (importOriginal) => ({
 }));
 vi.mock("@/hooks/useHidePrice.js", () => ({
   useHidePrice: vi.fn(() => false),
+}));
+vi.mock("@/hooks/useShowLapNumbers.js", () => ({
+  useShowLapNumbers: vi.fn(() => false),
 }));
 vi.mock("@/components/sync/SyncCard.jsx", () => ({ SyncCard: () => null }));
 vi.mock("@/components/BackupCard.jsx", () => ({ BackupCard: () => null }));
@@ -27,6 +31,7 @@ describe("SettingsPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(useHidePrice).mockReturnValue(false);
+    vi.mocked(useShowLapNumbers).mockReturnValue(false);
   });
 
   it("stores hidePrice when the switch is turned on", () => {
@@ -79,5 +84,23 @@ describe("SettingsPage", () => {
     fireEvent.blur(input);
 
     expect(input).toHaveValue(10);
+  });
+
+  it("offers where lap numbers start only while laps are numbered", () => {
+    renderPage();
+
+    expect(screen.queryByText("Começar em")).not.toBeInTheDocument();
+  });
+
+  it("stores a count starting at zero when 0 is picked", () => {
+    vi.mocked(useShowLapNumbers).mockReturnValue(true);
+    renderPage();
+
+    fireEvent.click(screen.getByRole("radio", { name: "0" }));
+
+    expect(settingsRepository.set).toHaveBeenCalledWith(
+      "lapNumbersStartAtZero",
+      true,
+    );
   });
 });

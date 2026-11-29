@@ -434,4 +434,22 @@ describe("Laps numbering", () => {
     ]);
     expect(numbers[2].parentElement).toHaveTextContent("Lap #2");
   });
+
+  it("starts the count at zero, the lap being added included, when asked", async () => {
+    await settingsRepository.set("showLapNumbers", true);
+    await settingsRepository.set("lapNumbersStartAtZero", true);
+    const { container } = renderWithSettings({ isAddingLap: true });
+
+    await waitFor(() =>
+      expect(container.querySelector("[data-lap-number]")).toHaveTextContent(
+        "Volta 2",
+      ),
+    );
+    const numbers = [...container.querySelectorAll("[data-lap-number]")];
+    expect(numbers.map((number) => number.textContent)).toEqual([
+      "Volta 2",
+      "Volta 1",
+      "Volta 0",
+    ]);
+  });
 });

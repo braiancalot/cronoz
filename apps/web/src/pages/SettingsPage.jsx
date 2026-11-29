@@ -23,6 +23,10 @@ import { PageContainer } from "@/components/PageContainer.jsx";
 import { SyncCard } from "@/components/sync/SyncCard.jsx";
 import { BackupCard } from "@/components/BackupCard.jsx";
 import { SettingRow, SettingSwitch } from "@/components/SettingRow.jsx";
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control.jsx";
 import { LapNameTemplateField } from "@/components/laps/LapNameTemplateField.jsx";
 
 export default function SettingsPage() {
@@ -31,7 +35,7 @@ export default function SettingsPage() {
   const hideTags = useHideTags();
   const hidePrice = useHidePrice();
   const showLapNumbers = useShowLapNumbers();
-  const { lapNameTemplate } = useSettings();
+  const { lapNameTemplate, lapNumbersStartAtZero } = useSettings();
 
   const setSetting = useSetSetting();
   const priceField = useHourlyPriceDraft({
@@ -115,6 +119,24 @@ export default function SettingsPage() {
                 setSetting("showLapNumbers", checked)
               }
             />
+
+            {showLapNumbers && (
+              <div className="-mt-4 pl-4">
+                <SettingRow id="first-lap-number" label="Começar em">
+                  <SegmentedControl
+                    id="first-lap-number"
+                    aria-label="Começar em"
+                    value={lapNumbersStartAtZero ? "0" : "1"}
+                    onValueChange={(value) =>
+                      setSetting("lapNumbersStartAtZero", value === "0")
+                    }
+                  >
+                    <SegmentedControlItem value="0">0</SegmentedControlItem>
+                    <SegmentedControlItem value="1">1</SegmentedControlItem>
+                  </SegmentedControl>
+                </SettingRow>
+              </div>
+            )}
 
             <LapNameTemplateField
               template={lapNameTemplate}

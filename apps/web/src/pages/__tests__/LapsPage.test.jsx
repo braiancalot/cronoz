@@ -8,7 +8,7 @@ import { copyWithToast } from "@/lib/clipboard.js";
 import { useHidePrice } from "@/hooks/useHidePrice.js";
 import { DEFAULT_STOPWATCH } from "@/services/projectRepository.js";
 import LapsPage from "@/pages/LapsPage.jsx";
-import { useShowLapNumbers } from "@/hooks/useShowLapNumbers.js";
+import { useVisibleLapNumber } from "@/hooks/useVisibleLapNumber.js";
 
 vi.mock("dexie-react-hooks", () => ({ useLiveQuery: vi.fn() }));
 vi.mock("@/lib/clipboard.js", () => ({ copyWithToast: vi.fn() }));
@@ -16,8 +16,8 @@ vi.mock("@/hooks/useHidePrice.js", () => ({ useHidePrice: vi.fn() }));
 vi.mock("@/hooks/useIgnoreMilliseconds.js", () => ({
   useIgnoreMilliseconds: () => false,
 }));
-vi.mock("@/hooks/useShowLapNumbers.js", () => ({
-  useShowLapNumbers: vi.fn(),
+vi.mock("@/hooks/useVisibleLapNumber.js", () => ({
+  useVisibleLapNumber: vi.fn(),
 }));
 vi.mock("@/providers/SettingsProvider.jsx", () => ({
   useHourlyPrice: () => 60,
@@ -51,7 +51,7 @@ async function copySummary() {
 describe("LapsPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    useShowLapNumbers.mockReturnValue(false);
+    useVisibleLapNumber.mockReturnValue(null);
     useLiveQuery.mockReturnValue(
       projectWithLaps([{ id: "lap-1", name: "Base", lapTime: HOUR }]),
     );
@@ -86,7 +86,7 @@ describe("LapsPage", () => {
   });
 
   it("numbers each row, the running lap included, when the setting is on", () => {
-    useShowLapNumbers.mockReturnValue(true);
+    useVisibleLapNumber.mockReturnValue((number) => number);
     const project = projectWithLaps([
       { id: "lap-1", name: "Base", lapTime: HOUR },
     ]);

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ConfirmDialog } from "@/components/ConfirmDialog.jsx";
 import { ScrollArea } from "@/components/ui/scroll-area.jsx";
 import { useIgnoreMilliseconds } from "@/hooks/useIgnoreMilliseconds.js";
-import { useShowLapNumbers } from "@/hooks/useShowLapNumbers.js";
+import { useVisibleLapNumber } from "@/hooks/useVisibleLapNumber.js";
 import { summarizeLaps } from "@/lib/lapsSummary.js";
 import { timeColumnWidth } from "@/lib/stopwatch.js";
 import { showUndoToast } from "@/lib/undoToast.js";
@@ -13,7 +13,7 @@ import { LapNameForm } from "./LapNameForm.jsx";
 import { LapNumber, lapNumberWidth } from "./LapNumber.jsx";
 
 function NumberedLapRow({ number, width, children }) {
-  if (!number) return children;
+  if (number === undefined) return children;
   return (
     <div className="flex items-center gap-2">
       <LapNumber number={number} width={width} />
@@ -34,7 +34,7 @@ export function Laps({
   className,
 }) {
   const ignoreMs = useIgnoreMilliseconds();
-  const showLapNumbers = useShowLapNumbers();
+  const visibleLapNumber = useVisibleLapNumber();
   const [pendingDelete, setPendingDelete] = useState(null);
 
   const lapSummaries = summarizeLaps({
@@ -47,7 +47,7 @@ export function Laps({
     Math.max(0, ...lapSummaries.map((lap) => lap.lapTime)),
   );
   const nextLapNumber = lapSummaries.length + 1;
-  const numberWidth = lapNumberWidth(nextLapNumber);
+  const numberWidth = lapNumberWidth(visibleLapNumber?.(nextLapNumber));
 
   async function handleConfirmDelete() {
     if (!pendingDelete) return;
@@ -69,7 +69,7 @@ export function Laps({
           <div className="flex flex-col gap-1.5 py-2 pr-3 w-full">
             {isAddingLap && (
               <NumberedLapRow
-                number={showLapNumbers && nextLapNumber}
+                number={visibleLapNumber?.(nextLapNumber)}
                 width={numberWidth}
               >
                 <LapCard>
@@ -85,7 +85,7 @@ export function Laps({
             {lapSummaries.map((lap) => (
               <NumberedLapRow
                 key={lap.id}
-                number={showLapNumbers && lap.number}
+                number={visibleLapNumber?.(lap.number)}
                 width={numberWidth}
               >
                 <LapItem

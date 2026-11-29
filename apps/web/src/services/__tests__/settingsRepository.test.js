@@ -32,6 +32,7 @@ describe("getResolved", () => {
       hideTags: false,
       hidePrice: false,
       showLapNumbers: false,
+      lapNumbersStartAtZero: false,
       lapNameTemplate: "{n}º ",
     });
   });
@@ -45,6 +46,7 @@ describe("getResolved", () => {
       hideTags: false,
       hidePrice: false,
       showLapNumbers: false,
+      lapNumbersStartAtZero: false,
       lapNameTemplate: "{n}º ",
     });
   });
