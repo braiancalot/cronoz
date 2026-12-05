@@ -6,7 +6,7 @@ export function LapNumber({ number, width }) {
   return (
     <span
       data-lap-number
-      className="shrink-0 text-right text-xs tabular-nums text-muted-foreground/60"
+      className="relative shrink-0 text-right text-xs tabular-nums text-muted-foreground/60"
       style={{ width }}
     >
       <span className="sr-only">Volta </span>
