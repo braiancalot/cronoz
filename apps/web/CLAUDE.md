@@ -131,7 +131,9 @@ a bad file is refused before anything is written. Backups export `projects` and 
 - **Radix `ScrollArea`** wraps children in `display: table`, which defeats `truncate`.
   `ui/scroll-area.jsx` overrides it with `[&>div]:block!` (vertical scrolling only). Its scrollbar
   is an overlay, so a list that floats a button at the trailing edge needs `pr-3` to clear it, as
-  in `laps/Laps.jsx`.
+  in `laps/Laps.jsx`. Its Root is the positioned box, outside the viewport that scrolls, so an
+  `absolute` child (including `sr-only`) needs a `relative` ancestor inside the list, or it
+  escapes the clip and stretches the page (`laps/LapNumber.jsx`).
 - **`truncate` inside flex** needs `min-w-0` on the item.
 - **jsdom resolves no stylesheet.** `getComputedStyle` returns defaults for Tailwind classes, so
   assert on `className` or on behaviour.
