@@ -22,10 +22,10 @@ function eventFor(view = window) {
 }
 
 describe("copyWithToast", () => {
-  it("copies the text and announces it in the singular", async () => {
+  it("copies the text with a trailing space and announces it in the singular", async () => {
     await copyWithToast("00:10", "Tempo da volta");
 
-    expect(writeText).toHaveBeenCalledWith("00:10");
+    expect(writeText).toHaveBeenCalledWith("00:10 ");
     expect(toast).toHaveBeenCalledWith(
       "Tempo da volta copiado",
       expect.anything(),
@@ -37,13 +37,19 @@ describe("copyWithToast", () => {
 
     expect(toast).toHaveBeenCalledWith("Tempos copiados", expect.anything());
   });
+
+  it("copies the text as is when the trailing space is turned off", async () => {
+    await copyWithToast("Total 1h", "Resumo", { trailingSpace: false });
+
+    expect(writeText).toHaveBeenCalledWith("Total 1h");
+  });
 });
 
 describe("copyFromEvent", () => {
-  it("announces it in the singular", async () => {
+  it("copies with a trailing space and announces it in the singular", async () => {
     await copyFromEvent(eventFor(), "R$ 10,00", "Valor");
 
-    expect(writeText).toHaveBeenCalledWith("R$ 10,00");
+    expect(writeText).toHaveBeenCalledWith("R$ 10,00 ");
     expect(toast).toHaveBeenCalledWith("Valor copiado", expect.anything());
   });
 
@@ -63,7 +69,9 @@ describe("copyFromEvent", () => {
 
     await copyFromEvent(eventFor(pipView), "00:10", "Tempo");
 
-    expect(pipView.navigator.clipboard.writeText).toHaveBeenCalledWith("00:10");
+    expect(pipView.navigator.clipboard.writeText).toHaveBeenCalledWith(
+      "00:10 ",
+    );
     expect(toast).not.toHaveBeenCalled();
   });
 });

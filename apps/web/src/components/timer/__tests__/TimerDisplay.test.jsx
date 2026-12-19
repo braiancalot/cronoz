@@ -95,7 +95,7 @@ describe("TimerDisplay", () => {
     fireEvent.click(container.querySelector(".cursor-pointer"));
     await Promise.resolve();
 
-    expect(writeText).toHaveBeenCalledWith("1m1s");
+    expect(writeText).toHaveBeenCalledWith("1m1s ");
     expect(toast).toHaveBeenCalledOnce();
   });
 

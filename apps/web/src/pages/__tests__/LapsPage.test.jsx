@@ -74,6 +74,15 @@ describe("LapsPage", () => {
     expect(await copySummary()).toMatch(/Total 1h$/);
   });
 
+  it("copies the summary without a trailing space", async () => {
+    renderLapsPage();
+    await copySummary();
+
+    expect(copyWithToast).toHaveBeenCalledWith(expect.any(String), "Resumo", {
+      trailingSpace: false,
+    });
+  });
+
   it("shows an empty state and nothing to copy without laps", () => {
     useHidePrice.mockReturnValue(false);
     useLiveQuery.mockReturnValue(projectWithLaps([]));

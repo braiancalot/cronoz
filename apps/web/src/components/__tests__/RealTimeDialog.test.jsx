@@ -114,7 +114,7 @@ describe("RealTimeDialog", () => {
     fireEvent.click(screen.getByTitle("Copiar tempo em uso"));
 
     const price = brl.format((2000 / 3_600_000) * 100);
-    expect(writeText).toHaveBeenCalledWith(`${formatHms(2000)} (${price})`);
+    expect(writeText).toHaveBeenCalledWith(`${formatHms(2000)} (${price}) `);
     await waitFor(() =>
       expect(toast).toHaveBeenCalledWith(
         "Tempo em uso copiado",
@@ -130,7 +130,7 @@ describe("RealTimeDialog", () => {
 
     const price = brl.format((3998 / 3_600_000) * 100);
     expect(writeText).toHaveBeenCalledWith(
-      `${formatHms(3998, { fraction: true })} (${price})`,
+      `${formatHms(3998, { fraction: true })} (${price}) `,
     );
   });
 
@@ -142,7 +142,9 @@ describe("RealTimeDialog", () => {
 
     fireEvent.click(screen.getByTitle("Copiar tempo real"));
 
-    expect(writeText).toHaveBeenCalledWith(formatHms(3998, { fraction: true }));
+    expect(writeText).toHaveBeenCalledWith(
+      `${formatHms(3998, { fraction: true })} `,
+    );
   });
 
   it("has no copy button on the difference row", () => {

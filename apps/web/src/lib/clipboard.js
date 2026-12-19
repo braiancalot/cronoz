@@ -4,8 +4,17 @@ function copiedMessage(label, plural) {
   return `${label} ${plural ? "copiados" : "copiado"}`;
 }
 
-export async function copyWithToast(text, label, { plural = false } = {}) {
-  await navigator.clipboard.writeText(text);
+// Copied values get pasted into a document and typed after, hence the space.
+function clipboardText(text, trailingSpace) {
+  return trailingSpace ? `${text} ` : text;
+}
+
+export async function copyWithToast(
+  text,
+  label,
+  { plural = false, trailingSpace = true } = {},
+) {
+  await navigator.clipboard.writeText(clipboardText(text, trailingSpace));
   toast(copiedMessage(label, plural), { position: "top-center" });
 }
 
@@ -20,7 +29,7 @@ export async function copyFromEvent(
 ) {
   event.stopPropagation();
   const view = event.currentTarget.ownerDocument.defaultView ?? window;
-  await view.navigator.clipboard.writeText(text);
+  await view.navigator.clipboard.writeText(clipboardText(text, true));
   if (view === window) {
     toast(copiedMessage(label, plural), { position: "top-center" });
   }

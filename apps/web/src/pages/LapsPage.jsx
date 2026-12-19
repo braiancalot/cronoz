@@ -49,7 +49,7 @@ export default function LapsPage() {
       totalTime,
       price: hidePrice ? null : priceFormatted,
     });
-    copyWithToast(text, "Resumo");
+    copyWithToast(text, "Resumo", { trailingSpace: false });
   }
 
   return (
