@@ -3,6 +3,8 @@
 Read this index before a non-trivial task. One line per file; keep it current.
 
 - [IDEA.md](IDEA.md): the founding brief. Problem, use cases, stack, scope. Belongs to the user.
+- [research-light-mode.md](research-light-mode.md): the light theme, per-device preference, no-flash
+  boot script, and what the manifest cannot do.
 - [research-voice-commands.md](research-voice-commands.md): voice commands shipped and removed, why
   they failed, and the hands-free need still open.
 - [runbook-database-migrations.md](runbook-database-migrations.md): making a schema change,

@@ -100,11 +100,15 @@ a bad file is refused before anything is written. Backups export `projects` and 
 - **Permissions-Policy** in the same file disables browser features by default. A feature the app
   starts using MUST be allowed there with `(self)`, or production denies it while localhost works.
 - Font: IBM Plex Sans from `@fontsource/ibm-plex-sans`, bundled for offline use.
+- **Theme** lives in `localStorage` (`theme`), per device and outside Dexie so it never syncs.
+  `public/theme-boot.js` applies it before first paint and MUST mirror `lib/theme.js`; its test
+  runs both against the same inputs.
 
 ## UI Rules
 
-- No `ring-*`, no `focus-visible:ring`, no decorative `border-input`/`border-border`: separation
-  comes from luminance.
+- No `ring-*`, no `focus-visible:ring`, no decorative `border-input`/`border-border`. In the dark
+  theme separation comes from luminance; in the light theme cards also take `shadow-card`, whose
+  token is a no-op in dark. Theme-dependent colors are tokens in `globals.css`, never literals.
 - No `dvh`/`svh`/`lvh`: they misbehave on a PWA refresh on mobile. Use flex, `min-h-full`, rem/px.
 - Prefer a native primitive or an established library over a hand-rolled one, and justify the
   choice.
