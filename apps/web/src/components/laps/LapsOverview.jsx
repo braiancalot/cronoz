@@ -73,7 +73,7 @@ export function LapsOverview({ rows }) {
           {splitIntoColumns(rows, columnCount).map((column) => (
             <div
               key={column[0].id}
-              className="flex-1 min-w-0 rounded-xl bg-card py-1.5 text-sm"
+              className="flex-1 min-w-0 rounded-xl bg-card py-1.5 shadow-card text-sm"
             >
               {column.map((row) => (
                 <LapOverviewRow

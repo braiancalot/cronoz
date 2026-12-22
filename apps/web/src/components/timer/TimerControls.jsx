@@ -20,6 +20,8 @@ export const CONTROL_ICONS = {
 
 // Wide enough that a thumb aiming at one can't clip the other: play and lap
 // sit next to each other and one of them is destructive to a running timer.
+export const NEUTRAL_CONTROL = "rounded-full bg-card shadow-card dark:bg-muted";
+
 export const CONTROL_GAPS = {
   default: "gap-20",
   compact: "gap-6",
@@ -49,7 +51,7 @@ export function TimerControls({
   const lapButton = showLap && (
     <Button
       variant="ghost"
-      className={cn("rounded-full bg-muted", sizeClass, LIFT)}
+      className={cn(NEUTRAL_CONTROL, sizeClass, LIFT)}
       onClick={hasLapTime ? onAddLap : undefined}
       disabled={!hasLapTime}
       aria-label="Volta"

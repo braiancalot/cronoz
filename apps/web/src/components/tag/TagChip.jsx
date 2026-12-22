@@ -9,7 +9,7 @@ export function TagChip({ name, className, onRemove }) {
   const chipClassName = cn(
     "max-w-40 bg-transparent",
     onRemove &&
-      "gap-1 outline-none hover:brightness-125 focus-visible:ring-2 focus-visible:ring-ring",
+      "gap-1 outline-none hover:brightness-90 dark:hover:brightness-125 focus-visible:ring-2 focus-visible:ring-ring",
     className,
   );
   const style = {

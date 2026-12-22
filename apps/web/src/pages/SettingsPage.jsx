@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button.jsx";
 import { PageContainer } from "@/components/PageContainer.jsx";
 import { SyncCard } from "@/components/sync/SyncCard.jsx";
 import { BackupCard } from "@/components/BackupCard.jsx";
+import { AppearanceCard } from "@/components/AppearanceCard.jsx";
 import { SettingRow, SettingSwitch } from "@/components/SettingRow.jsx";
 import {
   SegmentedControl,
@@ -56,6 +57,8 @@ export default function SettingsPage() {
 
       <div className="flex flex-col gap-6 flex-1 pb-6">
         <SyncCard />
+
+        <AppearanceCard />
 
         <Card>
           <CardHeader>

@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
+import { markTheme } from "@/lib/theme.js";
+import { useTheme } from "@/providers/ThemeProvider.jsx";
+
 const isSupported =
   typeof window !== "undefined" && "documentPictureInPicture" in window;
 
@@ -38,9 +41,15 @@ export function usePiPWindow(onClose) {
   const onPageHideRef = useRef(null);
   const onCloseRef = useRef(onClose);
 
+  const { theme } = useTheme();
+
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
+
+  useEffect(() => {
+    if (pipWindow) markTheme(pipWindow.document.documentElement, theme);
+  }, [pipWindow, theme]);
 
   const openPiP = useCallback(async () => {
     if (!isSupported || pipWindowRef.current) return;

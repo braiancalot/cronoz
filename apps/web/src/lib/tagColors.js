@@ -3,20 +3,20 @@ import { tagKey } from "@/lib/tags.js";
 // Neighboring slots alternate hue families. The primary teal range (170-200)
 // stays empty so a tag never reads as the live-device indicator.
 export const TAG_PALETTE = [
-  { label: "Violeta", color: "oklch(0.78 0.14 280)" },
-  { label: "Laranja", color: "oklch(0.80 0.14 45)" },
-  { label: "Azul", color: "oklch(0.76 0.13 240)" },
-  { label: "Verde", color: "oklch(0.76 0.13 145)" },
-  { label: "Magenta", color: "oklch(0.78 0.14 325)" },
-  { label: "Âmbar", color: "oklch(0.82 0.13 75)" },
-  { label: "Céu", color: "oklch(0.82 0.11 220)" },
-  { label: "Coral", color: "oklch(0.78 0.14 20)" },
-  { label: "Lima", color: "oklch(0.81 0.13 120)" },
-  { label: "Índigo", color: "oklch(0.72 0.14 260)" },
-  { label: "Rosa", color: "oklch(0.81 0.12 345)" },
-  { label: "Oliva", color: "oklch(0.76 0.11 95)" },
-  { label: "Roxo", color: "oklch(0.76 0.15 305)" },
-  { label: "Vermelho", color: "oklch(0.75 0.14 5)" },
+  { label: "Violeta", color: "var(--tag-violet)" },
+  { label: "Laranja", color: "var(--tag-orange)" },
+  { label: "Azul", color: "var(--tag-blue)" },
+  { label: "Verde", color: "var(--tag-green)" },
+  { label: "Magenta", color: "var(--tag-magenta)" },
+  { label: "Âmbar", color: "var(--tag-amber)" },
+  { label: "Céu", color: "var(--tag-sky)" },
+  { label: "Coral", color: "var(--tag-coral)" },
+  { label: "Lima", color: "var(--tag-lime)" },
+  { label: "Índigo", color: "var(--tag-indigo)" },
+  { label: "Rosa", color: "var(--tag-pink)" },
+  { label: "Oliva", color: "var(--tag-olive)" },
+  { label: "Roxo", color: "var(--tag-purple)" },
+  { label: "Vermelho", color: "var(--tag-red)" },
 ];
 
 function tagHash(name) {

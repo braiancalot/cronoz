@@ -6,6 +6,7 @@ import {
   CONTROL_SIZES,
   CONTROL_GAPS,
   CONTROL_ICONS,
+  NEUTRAL_CONTROL,
 } from "@/components/timer/TimerControls.jsx";
 import { cn } from "@/lib/utils.js";
 
@@ -51,7 +52,7 @@ export function PiPLapView({
         <Button
           type="button"
           variant="ghost"
-          className={cn("rounded-full bg-muted", sizeClass)}
+          className={cn(NEUTRAL_CONTROL, sizeClass)}
           onClick={onCancel}
           aria-label="Cancelar"
           title="Cancelar"

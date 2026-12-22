@@ -7,10 +7,14 @@ import {
   CircleNotchIcon,
 } from "@phosphor-icons/react";
 
+import { useTheme } from "@/providers/ThemeProvider.jsx";
+
 const Toaster = ({ ...props }) => {
+  const { theme } = useTheme();
+
   return (
     <Sonner
-      theme="dark"
+      theme={theme}
       className="toaster group"
       icons={{
         success: <CheckCircleIcon className="size-4" />,

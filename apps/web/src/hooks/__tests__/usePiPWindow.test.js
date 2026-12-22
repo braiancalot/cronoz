@@ -83,4 +83,33 @@ describe("usePiPWindow", () => {
 
     expect(onClose).not.toHaveBeenCalled();
   });
+
+  it("keeps the PiP window on the app theme while it is open", async () => {
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(() => ({
+        matches: false,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      })),
+    );
+    const { ThemeProvider, useTheme } =
+      await import("@/providers/ThemeProvider.jsx");
+    const { result } = renderHook(
+      () => ({ pip: usePiPWindow(), theme: useTheme() }),
+      { wrapper: ThemeProvider },
+    );
+
+    await act(async () => {
+      await result.current.pip.openPiP();
+    });
+    const pipRoot = fakeWin.document.documentElement;
+    expect(pipRoot.classList.contains("dark")).toBe(false);
+
+    act(() => result.current.theme.setPreference("dark"));
+
+    expect(pipRoot.classList.contains("dark")).toBe(true);
+    localStorage.clear();
+    document.documentElement.className = "";
+  });
 });

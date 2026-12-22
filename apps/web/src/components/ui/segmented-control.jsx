@@ -22,7 +22,7 @@ function SegmentedControlItem({ className, ...props }) {
   return (
     <ToggleGroupPrimitive.Item
       className={cn(
-        "h-7 min-w-8 rounded-full px-2.5 text-sm tabular-nums text-muted-foreground outline-none transition-colors hover:text-foreground data-[state=on]:bg-background data-[state=on]:text-foreground",
+        "h-7 min-w-8 rounded-full px-2.5 text-sm tabular-nums text-muted-foreground outline-none transition-colors hover:text-foreground data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-card dark:data-[state=on]:bg-background",
         className,
       )}
       {...props}

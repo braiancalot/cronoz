@@ -51,7 +51,7 @@ export function ProjectCard({
       className={cn(
         "@container relative gap-0 rounded-xl py-0",
         FLOATING_MENU_MIN_HEIGHT,
-        isCompleted && "bg-card/50",
+        isCompleted && "bg-card/50 shadow-none",
         className,
       )}
     >
